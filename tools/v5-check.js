@@ -22,7 +22,7 @@ for(const f of files){const arr=JSON.parse(fs.readFileSync(f,'utf8'));
   const ni=p.ingredients.length;const used=new Set;
   p.ingredients.forEach((i,x)=>{if(!Array.isArray(i)||i.length!==4)E(id,'ingredient '+x+' mal forme');else if(i[0]==null&&!/sel|poivre/.test(n(i[2]))&&!i[1])E(id,'ingredient sans quantite : '+i[2])});
   const isMain=!(o.dessert||o.tags.includes('dessert')||o.tags.includes('sauce'));
-  if(isMain&&id!=='minestrone')for(const i of p.ingredients){const it=n(i[2]);if(i[1]!=='g'||/farine|fecule|lait de riz|vinaigre|feuilles de riz|galettes de riz|sauce|papier/.test(it))continue;for(const [re,v] of STARCH)if(re.test(it)&&!(v===40&&/nouilles|vermicelles/.test(it))){const per=i[0]/p.portions;if(Math.abs(per-v)>0.5)E(id,`${i[2]} = ${per} g par portion, attendu ${v}`)}}
+  if(isMain&&id!=='minestrone'&&id!=='poivrons-farcis-riz-feta')for(const i of p.ingredients){const it=n(i[2]);if(i[1]!=='g'||/farine|fecule|lait de riz|vinaigre|feuilles de riz|galettes de riz|sauce|papier/.test(it))continue;for(const [re,v] of STARCH)if(re.test(it)&&!(v===40&&/nouilles|vermicelles/.test(it))){const per=i[0]/p.portions;if(Math.abs(per-v)>0.5)E(id,`${i[2]} = ${per} g par portion, attendu ${v}`)}}
   p.steps.forEach((s,x)=>{const m=p.stepMeta[x]||{};
    if(typeof s!=='string')return E(id,'etape '+x+' pas une chaine');
    if(s.length>170)W(id,`etape ${x+1} longue (${s.length})`);

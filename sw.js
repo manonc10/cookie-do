@@ -1,8 +1,8 @@
 /* Cookie Do hors ligne : le site, ses scripts et les photos déjà vues restent disponibles sans réseau.
    Page (index.html) : réseau d'abord, pour recevoir les mises à jour ; cache si pas de réseau.
    Fichiers versionnés (?v=N) et photos : cache d'abord, ils ne changent pas sous un même nom. */
-const CACHE='cookiedo-v18';
-const SHELL=['./','index.html','css/app.css?v=33','js/data.js?v=33','js/app.js?v=33','js/plus.js?v=33','js/foyer.js?v=33','js/v4.js?v=33','js/v5.js?v=33','js/v51.js?v=33','js/notes.js?v=33','manifest.webmanifest','favicon.png','apple-touch-icon.png'];
+const CACHE='cookiedo-v19';
+const SHELL=['./','index.html','css/app.css?v=34','js/data.js?v=34','js/app.js?v=34','js/plus.js?v=34','js/foyer.js?v=34','js/v4.js?v=34','js/v5.js?v=34','js/v51.js?v=34','js/notes.js?v=34','manifest.webmanifest','favicon.png','apple-touch-icon.png'];
 self.addEventListener('install',e=>{ e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting())); });
 self.addEventListener('activate',e=>{ e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())); });
 self.addEventListener('fetch',e=>{
