@@ -582,6 +582,8 @@ b.sq{color:var(--accT);font-weight:700;font-size:inherit;padding:0;flex:none}
 .ck-timer b{display:block;font-size:1.75rem;line-height:1.2;font-variant-numeric:tabular-nums}
 .ck-why summary{background:var(--sur)}.ck-why{font-size:0.9375rem}
 .ck-all{display:block;margin:14px auto 0;color:var(--accT);font-weight:600;font-size:0.875rem;min-height:44px;padding:0 10px}
+.ck-links{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 12px;margin-top:14px}
+.ck-links .ck-all{margin:0}
 .ck-nav{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 2fr;gap:8px;padding:10px 16px calc(10px + var(--safe-bot));background:var(--bg);border-top:1px solid var(--lnS);z-index:61;max-width:640px;margin:0 auto}
 .ck-nav .btn{min-height:50px}
 .wk-adv{font-size:0.75rem;color:var(--warn);font-weight:600;margin-top:2px}

@@ -37,7 +37,7 @@ renderCookBody=function(){
   }
   const last=i===n-1;
   $('#cookInner').innerHTML=`${bar}<div class="ck-body">${body}</div>
-    <button class="ck-all" id="ckAll" type="button">Voir toute la recette</button>
+    <div class="ck-links"><button class="ck-all" id="ckAll" type="button">Voir toute la recette</button>${last?'':'<button class="ck-all" id="ckDone" type="button">Marquer comme cuisiné</button>'}</div>
     <div class="ck-nav">${i>=0?'<button class="btn" id="ckPrev" type="button">Précédente</button>':'<span></span>'}<button class="btn pri" id="ckNext" type="button">${i<0?'Commencer':last?'Marquer comme cuisiné':'Étape suivante'}</button></div>`;
   $('#cookModal .modal-body').scrollTop=0;
   const go=d=>{ cs.cur=i+d; save(LS.cookState,cookState); touch(); renderCookBody(); };
@@ -49,6 +49,7 @@ renderCookBody=function(){
   const tb=$('#ckTimer'); if(tb) tb.onclick=()=>startTimer(stepSecs(r,i),'Étape '+(i+1));
   const pv=$('#ckPrev'); if(pv) pv.onclick=()=>go(-1);
   $('#ckAll').onclick=()=>{ cs.list=true; save(LS.cookState,cookState); renderCookBody(); $('#cookModal .modal-body').scrollTop=0; };
+  const dn=$('#ckDone'); if(dn) dn.onclick=()=>{ cs.cur=-1; markDone(currentCook); };
   $('#ckNext').onclick=()=>{
     if(i>=0){ cs.steps[i]=cs.steps[i]||{}; cs.steps[i].done=true; }
     if(last){ cs.cur=-1; markDone(currentCook); return; }
