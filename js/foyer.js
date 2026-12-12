@@ -10,6 +10,7 @@ const FOYER_KEY='cd_foyer';            // {id, code}
 const FOYER_BASE='cd_foyer_base';      // dernier état commun connu
 let foyer=load(FOYER_KEY,null);
 let foyerBase=load(FOYER_BASE,null);
+let foyerRev=null;                     // dernière version lue en ligne (updated_at)
 let foyerBusy=false, foyerAgain=false, foyerTimer=null, foyerPoll=null, foyerErr='';
 
 /* ---- les champs partagés et leur forme ---- */
@@ -63,6 +64,16 @@ function foyerMerge(base,loc,rem){
   };
 }
 
+/* deux états sont les mêmes quel que soit l'ordre des clés et des listes : sans ça, chaque synchro
+   croyait voir un changement et réaffichait toute l'app, toutes les quatre secondes */
+function foyerCanon(d){
+  const sortObj=o=>Array.isArray(o)?o.map(sortObj):(o&&typeof o==='object')?Object.keys(o).sort().reduce((r,k)=>(r[k]=sortObj(o[k]),r),{}):o;
+  const c=sortObj(d||{});
+  ['selection','shopChecked','removedShop'].forEach(k=>{ if(Array.isArray(c[k])) c[k]=[...c[k]].sort(); });
+  ['freeShop','pantry','history','custom'].forEach(k=>{ if(Array.isArray(c[k])) c[k]=c[k].map(x=>JSON.stringify(x)).sort(); });
+  return JSON.stringify(c);
+}
+
 /* ---- accès Supabase ---- */
 async function foyerApi(path,opts={}){
   if(!Sync.session) throw new Error('Connecte-toi d’abord à ton compte');
@@ -77,7 +88,7 @@ async function foyerApi(path,opts={}){
   return j;
 }
 function newCode(){ const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let s=''; for(let i=0;i<6;i++) s+=A[Math.floor(Math.random()*A.length)]; return s; }
-function setFoyer(f){ foyer=f; if(f) save(FOYER_KEY,f); else { try{localStorage.removeItem(FOYER_KEY);localStorage.removeItem(FOYER_BASE);}catch(e){} foyerBase=null; } foyerStartPoll(); }
+function setFoyer(f){ foyer=f; foyerRev=null; if(f) save(FOYER_KEY,f); else { try{localStorage.removeItem(FOYER_KEY);localStorage.removeItem(FOYER_BASE);}catch(e){} foyerBase=null; } foyerStartPoll(); }
 async function foyerCreate(){
   const data=foyerLocal(); let row=null;
   for(let i=0;i<4&&!row;i++){
@@ -107,17 +118,24 @@ async function foyerSync(){
   clearTimeout(foyerTimer); foyerTimer=null;
   foyerBusy=true; const errBefore=foyerErr;
   try{
+    /* rien de neuf ici : on ne télécharge le foyer que si quelqu'un d'autre y a écrit */
+    if(foyerRev&&foyerBase&&foyerCanon(foyerLocal())===foyerCanon(foyerBase)){
+      const h=await foyerApi('/rest/v1/shared_lists?select=updated_at&id=eq.'+foyer.id);
+      if(h&&h.length&&h[0].updated_at===foyerRev){ foyerErr=''; return; }
+    }
     for(let attempt=0;attempt<4;attempt++){
       const rows=await foyerApi('/rest/v1/shared_lists?select=data,updated_at&id=eq.'+foyer.id);
       if(!rows||!rows.length){ foyerErr='Ce foyer n’existe plus'; return; }
-      const rem=rows[0].data||{}, rev=rows[0].updated_at; const loc=foyerLocal();
+      const rem=rows[0].data||{}; let rev=rows[0].updated_at; const loc=foyerLocal();
       const merged=foyerMerge(foyerBase,loc,rem);
-      if(JSON.stringify(merged)!==JSON.stringify(rem)){
+      if(foyerCanon(merged)!==foyerCanon(rem)){
         const w=await foyerApi('/rest/v1/shared_lists?id=eq.'+foyer.id+'&updated_at=eq.'+encodeURIComponent(rev),{method:'PATCH',prefer:'return=representation',body:{data:merged,updated_at:new Date().toISOString()}});
         if(!w||!w.length){ await new Promise(r=>setTimeout(r,150+Math.random()*300)); continue; } // quelqu'un a écrit entre-temps
+        rev=w[0].updated_at||null;
       }
+      foyerRev=rev;
       foyerBase=JSON.parse(JSON.stringify(merged)); save(FOYER_BASE,foyerBase);
-      if(JSON.stringify(merged)!==JSON.stringify(loc)){
+      if(foyerCanon(merged)!==foyerCanon(loc)){
         const gone=loc.selection.filter(id=>!merged.selection.includes(id)), come=merged.selection.filter(id=>!loc.selection.includes(id));
         foyerApplyLocal(merged); foyerRerender(); foyerTell(gone,come,loc);
       }
@@ -140,7 +158,7 @@ function foyerTell(gone,come,before){
     toast((one?'« '+one+' » ajoutée':come.length+' recettes ajoutées')+' au menu par le foyer');
   }
 }
-function foyerRerender(){ refreshSelUI(); renderRecipes(); renderShop(); renderWeek(); renderFridge(); if(currentCook&&byId(currentCook)) renderCookBody(); }
+function foyerRerender(){ refreshSelUI(); renderRecipes(); renderShop(); renderWeek(); renderFridge(); }
 function foyerSchedule(){ if(!foyer) return; clearTimeout(foyerTimer); foyerTimer=setTimeout(foyerSync,900); }
 function foyerStartPoll(){ clearInterval(foyerPoll); if(!foyer) return;
   foyerPoll=setInterval(()=>{ if(document.visibilityState==='visible') foyerSync(); }, currentView==='shop'?4000:10000); }
