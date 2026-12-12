@@ -139,7 +139,7 @@ const Sync = (()=> {
 
 
 /* ============ Cookie Do · app logic ============ */
-const APP_VERSION='5.7';
+const APP_VERSION='5.8';
 const LS = {
   custom:'mm_custom', selection:'mm_selection', shopChecked:'mm_shopChecked',
   history:'mm_history', cookState:'mm_cookState', fridge:'mm_fridge', pantry:'mm_pantry',
@@ -841,7 +841,7 @@ function renderRecipes(){
       nr.querySelector('p').textContent='Enlève un filtre ou change les mots de recherche pour voir plus de résultats.';
     }
   }
-  list.forEach(r=>grid.appendChild(recipeCard(r)));
+  if(!window.CD_CARDS_LATER) list.forEach(r=>grid.appendChild(recipeCard(r)));   // v4.js les construit, par paquets
 }
 function toggleSelect(id){
   if(selection.has(id))selection.delete(id); else selection.add(id);
@@ -977,7 +977,7 @@ function fmtPantryQty(p){
   if(p.qty==null) return '';
   if(p.unit) return fmtQty(p.qty)+' '+p.unit;
   if(p.qty===1) return '';           // single countable, no need to show "1"
-  return '×'+fmtQty(p.qty);
+  return fmtQty(p.qty);
 }
 function renderPantry(){
   const list=$('#pantryList'); list.innerHTML='';
@@ -1186,6 +1186,8 @@ function buildShopping(){
     // « 4 feuilles + 1 basilic », « 2 poignées + 500 g épinards » : quand une mesure
     // précise existe, les mesures vagues ne changent rien à ce qu'on achète
     if(Object.keys(fams).length>1) delete fams['u:pincée'];   // une pincée ne change rien à l'achat
+    /* une herbe comptée en feuilles ou en brins s'achète en bouquet */
+    if(HERB_RE.test(k)&&Object.keys(fams).length&&Object.keys(fams).every(f=>f==='u:feuille'||f==='u:brin'||f==='u:branche')) fams={'u:bouquet':1};
     const famKeys=Object.keys(fams);
     if(famKeys.length>1){
       const precise=famKeys.filter(f=>!VAGUE_FAMILIES.has(f));
@@ -1244,7 +1246,8 @@ function renderShop(){
   const byAisle={}; keys.forEach(k=>{(byAisle[map[k].aisle]=byAisle[map[k].aisle]||[]).push(k);});
   aisleOrder().forEach(aisle=>{
     const list=byAisle[aisle]; if(!list)return;
-    list.sort((a,b)=>map[a].item.localeCompare(map[b].item));
+    /* ce qui est déjà pris descend en bas du rayon : ce qui reste à trouver se lit d'un coup d'œil */
+    list.sort((a,b)=>(shopChecked.has(a)-shopChecked.has(b))||map[a].item.localeCompare(map[b].item));
     const done=list.filter(k=>shopChecked.has(k)).length;
     const h=document.createElement('div'); h.className='sec'; h.innerHTML=`<span>${aisle}</span><span class="mono">${done}/${list.length}</span>`; cont.appendChild(h);
     const sec=document.createElement('div'); sec.className='grp';
@@ -1417,7 +1420,7 @@ function openRecipeDetail(id){
   openSheet(); bindStars(sh);
   function renderIng(){
     const miss=missingFor(r); const missSet=new Set(miss.map(m=>singular(m)));
-    const rows=r.ingredients.map(([q,u,item,aisle],ix)=>{ const sq=niceQty(q,u,scaleFactor(r),aisle); const qs=sq!=null?fmtQty(sq)+(u?' '+unitLabel(u,sq):''):(u||''); const base=baseIngredientName(item); const st=base&&!isStaple(base)?(missSet.has(singular(base))?'<span class="miss">manque</span>':(pantry.length?'<span class="have">en stock</span>':'')):''; const nz=settings.nz?nzName(item):''; return `<div class="ing-row ing-chk${ingChecked(id,ix)?' on':''}" data-ix="${ix}" role="checkbox" aria-checked="${ingChecked(id,ix)}" tabindex="0"><span class="box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="tile">${pantryEmo(item)}</span><span class="n">${qs?`<b class="q">${qs}</b> `:''}${itemFor(item,sq,u)}${nz?`<small>${nz}</small>`:''}</span>${st}</div>`; }).join('');
+    const rows=r.ingredients.map(([q,u,item,aisle],ix)=>{ const sq=niceQty(q,u,scaleFactor(r),aisle); const qs=sq!=null?fmtQty(sq)+(u?' '+unitLabel(u,sq):''):(u||''); const base=baseIngredientName(item); const st=base&&!isStaple(base)?(missSet.has(singular(base))?'':(pantry.length?'<span class="have">en stock</span>':'')):''; const nz=settings.nz?nzName(item):''; return `<div class="ing-row ing-chk${ingChecked(id,ix)?' on':''}" data-ix="${ix}" role="checkbox" aria-checked="${ingChecked(id,ix)}" tabindex="0"><span class="box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="tile">${pantryEmo(item)}</span><span class="n">${qs?`<b class="q">${qs}</b> `:''}${itemFor(item,sq,u)}${nz?`<small>${nz}</small>`:''}</span>${st}</div>`; }).join('');
     $('#rdIngList').innerHTML=rows;
     $$('#rdIngList .ing-chk').forEach(el=>{ const go=()=>{ toggleIng(id,+el.dataset.ix); const on=ingChecked(id,+el.dataset.ix); el.classList.toggle('on',on); el.setAttribute('aria-checked',on); }; el.onclick=go; el.onkeydown=e=>{ if(e.key===' '||e.key==='Enter'){ e.preventDefault(); go(); } }; });
     const stp=$('#rdSteps'); if(stp){ stp.innerHTML=stepsHtml(r,scaleFactor(r)); stp.querySelectorAll('.tm').forEach(b=>b.onclick=()=>startTimer(+b.dataset.timer,b.dataset.label)); }

@@ -130,6 +130,24 @@ function renderRails(){
 }
 
 /* ================= CATALOGUE ================= */
+/* Les cartes arrivent par paquets : les premières tout de suite, la suite quand on approche du bas.
+   Avant, chaque lettre tapée dans la recherche reconstruisait les 200 cartes (et même deux fois). */
+window.CD_CARDS_LATER=true;
+let cardFeed=null, cardSig='', cardAt=0;
+function feedCards(grid,list,big){
+  if(cardFeed){ cardFeed.disconnect(); cardFeed=null; }
+  /* même liste qu'avant (on vient d'ajouter un plat à la semaine) : on remet autant de cartes, la page ne remonte pas */
+  const sig=(big?'B':'G')+list.map(r=>r.id).join(','), keep=sig===cardSig?cardAt:0; cardSig=sig;
+  let at=0; const more=n=>{ const f=document.createDocumentFragment(); list.slice(at,at+n).forEach(r=>f.appendChild(big?recipeCard(r):gridCard(r))); at=Math.min(list.length,at+n); cardAt=at; grid.appendChild(f); };
+  more(Math.max(big?8:16,keep));
+  if(at>=list.length) return;
+  if(!('IntersectionObserver' in window)){ more(list.length); return; }
+  const tail=document.createElement('div'); tail.className='feed-tail'; tail.style.cssText='grid-column:1/-1;height:1px'; grid.appendChild(tail);
+  cardFeed=new IntersectionObserver(es=>{ if(!es.some(e=>e.isIntersecting)) return;
+    tail.remove(); more(big?12:30);
+    if(at<list.length) grid.appendChild(tail); else { cardFeed.disconnect(); cardFeed=null; } },{rootMargin:'900px 0px'});
+  cardFeed.observe(tail);
+}
 const _renderRecipesV4=renderRecipes;
 renderRecipes=function(){
   _renderRecipesV4();                                   // compte, message « aucun résultat », sous-titre
@@ -137,7 +155,7 @@ renderRecipes=function(){
   const list=sortRecipes(allRecipes.filter(recipeMatches));
   const big=settings.cardView==='big';
   grid.className=big?'rlist':'ggrid';
-  list.forEach(r=>grid.appendChild(big?recipeCard(r):gridCard(r)));
+  feedCards(grid,list,big);
   const lbl=courseFilter==='sauce'?'sauce':courseFilter==='side'?'garniture':courseFilter==='dessert'?'dessert':'recette';
   $('#recipeCount').textContent=(searchTerm||!quickIsOn('all')?'':'Toutes les ')+(list.length+' '+lbl+(list.length>1?'s':'')).replace(/^(\d+) /,'$1 ');
   renderRails(); renderCourseSeg();
