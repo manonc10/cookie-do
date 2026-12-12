@@ -139,7 +139,7 @@ const Sync = (()=> {
 
 
 /* ============ Cookie Do · app logic ============ */
-const APP_VERSION='5.9';
+const APP_VERSION='5.10';
 const LS = {
   custom:'mm_custom', selection:'mm_selection', shopChecked:'mm_shopChecked',
   history:'mm_history', cookState:'mm_cookState', fridge:'mm_fridge', pantry:'mm_pantry',
@@ -418,6 +418,7 @@ const UI_ICONS={
   oeufs:'<path d="M12 3.2c3.4 0 6.2 4.5 6.2 8.6A6.2 6.2 0 0 1 5.8 11.8c0-4.1 2.8-8.6 6.2-8.6z"/>',
   feculents:'<path d="M2.8 10.8h18.4c0 5.1-4.1 9.2-9.2 9.2s-9.2-4.1-9.2-9.2z"/><ellipse cx="8.2" cy="7.6" rx="1.6" ry="1"/><ellipse cx="12" cy="5.6" rx="1.6" ry="1"/><ellipse cx="15.8" cy="7.6" rx="1.6" ry="1"/>',
   conserves:'<ellipse cx="12" cy="6.2" rx="7" ry="2.6"/><path d="M5 6.2v11.6c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6.2"/><path d="M5 11.4c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6"/>',
+  surgeles:'<path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9"/><path d="M9.6 4.6 12 7l2.4-2.4M9.6 19.4 12 17l2.4 2.4"/>',
   autres:'<path d="M9.4 3.6h5.2l1.2 4.2H8.2z"/><path d="M8.2 7.8 6.6 20.4h10.8L15.8 7.8"/><circle cx="10.6" cy="12.6" r=".8" fill="currentColor" stroke="none"/><circle cx="13.6" cy="15.4" r=".8" fill="currentColor" stroke="none"/>',
   frigo:'<path d="M6 2.8h12a1.2 1.2 0 0 1 1.2 1.2v16a1.2 1.2 0 0 1-1.2 1.2H6A1.2 1.2 0 0 1 4.8 20V4A1.2 1.2 0 0 1 6 2.8z"/><path d="M4.8 9.6h14.4M8.2 6v1.4M8.2 12.4v2.4"/>',
   oeil:'<path d="M2.4 12S5.9 5.6 12 5.6 21.6 12 21.6 12 18.1 18.4 12 18.4 2.4 12 2.4 12z"/><circle cx="12" cy="12" r="2.9"/>',
@@ -1039,9 +1040,9 @@ $('#fridgeInput').addEventListener('keydown',e=>{ if(e.key==='Enter')addFridge($
 $('#clearPantry').onclick=()=>{ if(!pantry.length) return; const back=pantry; pantry=[]; save(LS.pantry,pantry); touch(); renderFridge(); toast('Stock vidé',()=>{ pantry=back; save(LS.pantry,pantry); touch(); renderFridge(); }); };
 
 /* ---------- SHOPPING ---------- */
-const AISLE_ORDER=["Légumes & fruits","Viandes & poissons","Frais & crémerie","Œufs","Pâtes, riz & féculents","Conserves & épicerie","Autres"];
-const AISLE_ICON={"Légumes & fruits":"legumes","Viandes & poissons":"viande","Frais & crémerie":"frais","Œufs":"oeufs","Pâtes, riz & féculents":"feculents","Conserves & épicerie":"conserves","Autres":"autres"};
-const AISLE_CLASS={"Légumes & fruits":"ai-veg","Viandes & poissons":"ai-meat","Frais & crémerie":"ai-dairy","Œufs":"ai-egg","Pâtes, riz & féculents":"ai-carb","Conserves & épicerie":"ai-can","Autres":"ai-misc"};
+const AISLE_ORDER=["Légumes & fruits","Viandes & poissons","Frais & crémerie","Œufs","Pâtes, riz & féculents","Conserves & épicerie","Surgelés","Autres"];
+const AISLE_ICON={"Légumes & fruits":"legumes","Viandes & poissons":"viande","Frais & crémerie":"frais","Œufs":"oeufs","Pâtes, riz & féculents":"feculents","Conserves & épicerie":"conserves","Surgelés":"surgeles","Autres":"autres"};
+const AISLE_CLASS={"Légumes & fruits":"ai-veg","Viandes & poissons":"ai-meat","Frais & crémerie":"ai-dairy","Œufs":"ai-egg","Pâtes, riz & féculents":"ai-carb","Conserves & épicerie":"ai-can","Surgelés":"ai-frozen","Autres":"ai-misc"};
 /* même produit sous deux noms : une seule ligne de courses */
 const SHOP_ALIAS={
   'champignon de paris':'champignon','oignon nouveau':'oignon vert','cebette':'oignon vert',
@@ -1108,7 +1109,8 @@ function shopRound(q,u){
 }
 const HERB_RE=/^(basilic|persil|coriandre|menthe|ciboulette|aneth|estragon|cerfeuil|thym frais|romarin frais)$/;
 /* map any aisle to a known one; unknown aisles fall back to "Autres" so nothing ever disappears */
-function aisleOrder(){ const a=settings.aisles; return (Array.isArray(a)&&a.length===AISLE_ORDER.length&&AISLE_ORDER.every(x=>a.includes(x)))?a:AISLE_ORDER; }
+function aisleOrder(){ const a=settings.aisles; if(!Array.isArray(a)) return AISLE_ORDER; const o=a.filter((x,i)=>AISLE_ORDER.includes(x)&&a.indexOf(x)===i); if(o.length<4) return AISLE_ORDER;
+  AISLE_ORDER.forEach(x=>{ if(!o.includes(x)){ const j=o.indexOf('Autres'); if(j>=0) o.splice(j,0,x); else o.push(x); } }); return o; }
 function safeAisle(a){ return AISLE_ORDER.includes(a) ? a : 'Autres'; }
 /* unités équivalentes : évite "2 boîte + 1 boîtes" ou "1 l + 1 L" dans la liste */
 const UNIT_ALIAS={'boite':'boîte','boites':'boîte','L':'l','mL':'ml','cuillère':'c. à soupe','cuillères':'c. à soupe','cs':'c. à soupe','cc':'c. à café','c. à s.':'c. à soupe','c. à c.':'c. à café','pincées':'pincée'};
@@ -1754,6 +1756,7 @@ function openLogMealPicker(){
 
 /* ---------- ADD / EDIT ---------- */
 const AISLE_HINTS=[
+  [/surgel|congel|(^|\s)glace (à|a|au|aux|vanille|chocolat)|sorbet|nuggets|gyoza/i,'Surgelés'],
   [/poulet|boeuf|bœuf|porc|chorizo|lardon|jambon|saucisse|saumon|poisson|cabillaud|crevette|agneau|steak|viande|haché|hache|dinde|moules|filet/i,'Viandes & poissons'],
   [/caf[ée]|(^|\s)th[ée](s|$|\s)|chocolat|biscuit|c[ée]r[ée]ales|confiture|vinaigre|moutarde|ketchup|mayonnaise/i,'Conserves & épicerie'],
   [/oignon|(^|\s)ail(\s|$)|carotte|courgette|poivron|tomate|épinard|salade|concombre|pomme de terre|brocoli|chou|champignon|citron|gingembre|basilic|menthe|persil|patate|aubergine|poireau|céleri|fruit|banane|pomme|avocat/i,'Légumes & fruits'],
