@@ -1,6 +1,7 @@
-/* Cookie Do : foyer partagé (3.6).
-   Deux comptes (ou plus) partagent le menu de la semaine, le plan des repas, la liste de courses
-   et le stock, via la table Supabase shared_lists. Chacun garde ses favoris, notes et photos.
+/* Cookie Do : foyer partagé (3.6, revu en 5.6).
+   Deux comptes (ou plus) partagent le menu de la semaine, le plan des repas, la liste de courses,
+   le stock, les portions réglées et les recettes perso du menu, via la table Supabase shared_lists.
+   Chacun garde ses favoris, notes et photos. Le foyer est retenu par le compte.
    Fusion à trois voies : ce que j'ai changé depuis la dernière synchro s'applique par-dessus
    ce que l'autre a changé, champ par champ et article par article, pour que deux personnes
    qui cochent en même temps au supermarché ne s'écrasent pas. */
@@ -9,11 +10,15 @@ const FOYER_KEY='cd_foyer';            // {id, code}
 const FOYER_BASE='cd_foyer_base';      // dernier état commun connu
 let foyer=load(FOYER_KEY,null);
 let foyerBase=load(FOYER_BASE,null);
-let foyerBusy=false, foyerTimer=null, foyerPoll=null, foyerErr='';
+let foyerBusy=false, foyerAgain=false, foyerTimer=null, foyerPoll=null, foyerErr='';
 
 /* ---- les champs partagés et leur forme ---- */
 function foyerLocal(){
-  return JSON.parse(JSON.stringify({selection:[...selection], shopChecked:[...shopChecked], removedShop:[...removedShopItems], freeShop:freeItems, pantry, plan, acquired:acquiredItems, history, removedFrom, acquiredFrom}));
+  /* les portions réglées et les recettes perso du menu voyagent avec lui : sans elles,
+     les deux téléphones n'achètent pas les mêmes quantités, ni les mêmes ingrédients */
+  const servings={}; selection.forEach(id=>{ const cs=cookState[id]; if(cs&&cs.servings!=null) servings[id]=cs.servings; });
+  const custom=customRecipes.filter(r=>selection.has(r.id));
+  return JSON.parse(JSON.stringify({selection:[...selection], shopChecked:[...shopChecked], removedShop:[...removedShopItems], freeShop:freeItems, pantry, plan, acquired:acquiredItems, history, removedFrom, acquiredFrom, servings, custom}));
 }
 function foyerApplyLocal(d){
   d=JSON.parse(JSON.stringify(d)); // jamais le même objet que la base commune
@@ -27,10 +32,18 @@ function foyerApplyLocal(d){
   if(Array.isArray(d.history)) history=d.history;
   if(d.removedFrom&&typeof d.removedFrom==='object') removedFrom=d.removedFrom;
   if(d.acquiredFrom&&typeof d.acquiredFrom==='object') acquiredFrom=d.acquiredFrom;
+  if(d.servings&&typeof d.servings==='object'){ let ch=false;
+    Object.keys(d.servings).forEach(id=>{ const n=+d.servings[id]; if(!(n>0)) return; const cs=cookState[id]||(cookState[id]={steps:{}}); if(cs.servings!==n){ cs.servings=n; ch=true; } });
+    if(ch) save(LS.cookState,cookState); }
+  /* une recette perso reçue du foyer s'ajoute au catalogue ; la retirer du menu ne l'efface chez personne */
+  if(Array.isArray(d.custom)){ let ch=false;
+    d.custom.forEach(r=>{ if(!r||!r.id) return; const ix=customRecipes.findIndex(x=>x.id===r.id);
+      if(ix<0){ customRecipes.push(r); ch=true; } else if(JSON.stringify(customRecipes[ix])!==JSON.stringify(r)){ customRecipes[ix]=r; ch=true; } });
+    if(ch){ save(LS.custom,customRecipes); allRecipes=[...RECIPES_SEED.filter(s=>!customRecipes.some(c=>c.id===s.id)),...customRecipes]; } }
   save(LS.selection,[...selection]); save(LS.shopChecked,[...shopChecked]); save(LS.removedShop,[...removedShopItems]);
   save(LS.freeShop,freeItems); save(LS.pantry,pantry); save('cd_plan',plan); save('mm_acquired',acquiredItems); save(LS.history,history); saveShopMarks();
 }
-const keyOf={freeShop:x=>norm(x.name), pantry:x=>norm(x.name)+'|'+(x.unit||''), history:x=>x.id+'|'+x.date};
+const keyOf={freeShop:x=>norm(x.name), pantry:x=>norm(x.name)+'|'+(x.unit||''), history:x=>x.id+'|'+x.date, custom:x=>x.id};
 /* mergeSet, mergeList, mergeObj : dans app.js (communs avec la synchro du compte) */
 function foyerMerge(base,loc,rem){
   base=base||{}; rem=rem||{};
@@ -44,7 +57,9 @@ function foyerMerge(base,loc,rem){
     plan:mergeObj(base.plan,loc.plan,rem.plan),
     acquired:mergeObj(base.acquired,loc.acquired,rem.acquired),
     removedFrom:mergeObj(base.removedFrom,loc.removedFrom,rem.removedFrom),
-    acquiredFrom:mergeObj(base.acquiredFrom,loc.acquiredFrom,rem.acquiredFrom)
+    acquiredFrom:mergeObj(base.acquiredFrom,loc.acquiredFrom,rem.acquiredFrom),
+    servings:mergeObj(base.servings,loc.servings,rem.servings),
+    custom:mergeList(base.custom,loc.custom,rem.custom,keyOf.custom)
   };
 }
 
@@ -70,7 +85,7 @@ async function foyerCreate(){
     catch(e){ if(!/duplicate|unique/i.test(e.message)) throw e; }
   }
   if(!row) throw new Error('Création impossible, réessaie');
-  foyerBase=JSON.parse(JSON.stringify(data)); save(FOYER_BASE,foyerBase); setFoyer({id:row.id,code:row.code});
+  foyerBase=JSON.parse(JSON.stringify(data)); save(FOYER_BASE,foyerBase); setFoyer({id:row.id,code:row.code}); touch();
   return row.code;
 }
 async function foyerJoin(code){
@@ -80,15 +95,17 @@ async function foyerJoin(code){
   if(!id||typeof id!=='string') throw new Error('Aucun foyer avec ce code');
   setFoyer({id,code}); foyerBase=null;
   /* en rejoignant, on garde ce qu'on avait de son côté et on le fusionne avec le foyer */
-  foyerBase={}; await foyerSync(); rebuild();
+  foyerBase={}; await foyerSync(); rebuild(); touch();
 }
-function foyerLeave(){ setFoyer(null); toast('Tu as quitté le foyer. Tes données restent sur ce téléphone.'); }
+function foyerLeave(){ setFoyer(null); touch(); toast('Tu as quitté le foyer. Tes données restent sur ce téléphone.'); }
 
 /* lire, fusionner, écrire : une seule synchro à la fois. L'écriture ne passe que si la ligne
    n'a pas changé depuis la lecture (updated_at), sinon on relit et on refusionne. */
 async function foyerSync(){
-  if(!foyer||!Sync.session||foyerBusy) return;
-  foyerBusy=true;
+  if(!foyer||!Sync.session) return;
+  if(foyerBusy){ foyerAgain=true; return; }
+  clearTimeout(foyerTimer); foyerTimer=null;
+  foyerBusy=true; const errBefore=foyerErr;
   try{
     for(let attempt=0;attempt<4;attempt++){
       const rows=await foyerApi('/rest/v1/shared_lists?select=data,updated_at&id=eq.'+foyer.id);
@@ -100,19 +117,39 @@ async function foyerSync(){
         if(!w||!w.length){ await new Promise(r=>setTimeout(r,150+Math.random()*300)); continue; } // quelqu'un a écrit entre-temps
       }
       foyerBase=JSON.parse(JSON.stringify(merged)); save(FOYER_BASE,foyerBase);
-      if(JSON.stringify(merged)!==JSON.stringify(loc)){ foyerApplyLocal(merged); foyerRerender(); }
+      if(JSON.stringify(merged)!==JSON.stringify(loc)){
+        const gone=loc.selection.filter(id=>!merged.selection.includes(id)), come=merged.selection.filter(id=>!loc.selection.includes(id));
+        foyerApplyLocal(merged); foyerRerender(); foyerTell(gone,come,loc);
+      }
       foyerErr=''; return;
     }
     foyerErr='Synchro du foyer en attente, nouvel essai bientôt';
-  }catch(e){ foyerErr=e.message; }
-  finally{ foyerBusy=false; }
+  }catch(e){ foyerErr=navigator.onLine===false?'Hors ligne':e.message; }
+  finally{ foyerBusy=false; if(foyerErr!==errBefore){ foyerMark(); drawFoyerBox(); } if(foyerAgain){ foyerAgain=false; foyerSchedule(); } }
 }
-function foyerRerender(){ refreshSelUI(); renderRecipes(); renderShop(); renderWeek(); renderFridge(); }
+/* le menu a changé depuis un autre téléphone : le dire, et pouvoir reprendre une recette retirée */
+function foyerTell(gone,come,before){
+  const name=id=>{ const r=byId(id); return r?r.title:''; };
+  if(gone.length){
+    const one=gone.length===1&&name(gone[0]);
+    toast((one?'« '+one+' » retirée':gone.length+' recettes retirées')+' du menu par le foyer',()=>{
+      gone.forEach(id=>{ selection.add(id); if(before.plan&&before.plan[id]) plan[id]=before.plan[id]; });
+      save(LS.selection,[...selection]); save('cd_plan',plan); touch(); foyerRerender(); });
+  } else if(come.length){
+    const one=come.length===1&&name(come[0]);
+    toast((one?'« '+one+' » ajoutée':come.length+' recettes ajoutées')+' au menu par le foyer');
+  }
+}
+function foyerRerender(){ refreshSelUI(); renderRecipes(); renderShop(); renderWeek(); renderFridge(); if(currentCook&&byId(currentCook)) renderCookBody(); }
 function foyerSchedule(){ if(!foyer) return; clearTimeout(foyerTimer); foyerTimer=setTimeout(foyerSync,900); }
 function foyerStartPoll(){ clearInterval(foyerPoll); if(!foyer) return;
   foyerPoll=setInterval(()=>{ if(document.visibilityState==='visible') foyerSync(); }, currentView==='shop'?4000:10000); }
 document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') foyerSync(); });
 window.addEventListener('online',()=>foyerSync());
+window.addEventListener('offline',()=>{ if(foyer){ foyerErr='Hors ligne'; foyerMark(); } });
+/* l'iPhone peut fermer l'app dès qu'on la quitte : une coche qui attend son envoi part tout de suite */
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden'&&foyerTimer) foyerSync(); });
+window.addEventListener('pagehide',()=>{ if(foyerTimer) foyerSync(); });
 
 /* chaque modification locale part vers le foyer */
 const _touch=touch;
@@ -150,9 +187,34 @@ function drawFoyerBox(){
 }
 /* courses : rappeler que la liste est partagée */
 const _renderShop2=renderShop;
-renderShop=function(){ _renderShop2(); if(foyer){ const s=$('#shopSub'); if(s&&!s.querySelector('.fy')) s.insertAdjacentHTML('beforeend',' <span class="fy" style="color:var(--accT)">· partagée</span>'); } };
+renderShop=function(){ _renderShop2(); foyerMark(); };
+function foyerMark(){
+  const s=$('#shopSub'); if(!s) return; const old=s.querySelector('.fy'); if(old) old.remove();
+  if(!foyer) return;
+  const off=foyerErr==='Hors ligne';
+  s.insertAdjacentHTML('beforeend',foyerErr?` <span class="fy" style="color:var(--warn)">· ${off?'hors ligne, envoi au retour du réseau':'partage en attente'}</span>`:' <span class="fy" style="color:var(--accT)">· partagée</span>');
+}
 /* déconnexion : on quitte aussi le foyer sur cet appareil */
 const _doSignOut=doSignOut;
-doSignOut=async function(){ setFoyer(null); return _doSignOut(); };
+doSignOut=async function(){ const r=await _doSignOut(); setFoyer(null); return r; };
+
+/* ---- le foyer suit le compte : un nouveau téléphone, ou une reconnexion, le retrouve sans retaper le code ---- */
+const _snapshotF=snapshot;
+snapshot=function(){ const s=_snapshotF(); s.foyer=foyer?{id:foyer.id,code:foyer.code}:null; return s; };
+const _mergeSnapF=mergeSnap;
+mergeSnap=function(base,loc,rem){
+  const out=_mergeSnapF(base,loc,rem), same=(a,b)=>((a&&a.id)||null)===((b&&b.id)||null);
+  if(!('foyer' in rem)) out.foyer=loc.foyer;                       // copie écrite par une ancienne version : rien à en déduire
+  else if(!base||!('foyer' in base)) out.foyer=loc.foyer||rem.foyer; // premier passage : on garde le foyer là où il y en a un
+  else out.foyer=same(base.foyer,loc.foyer)?rem.foyer:loc.foyer;
+  return out;
+};
+const _applySnapshotF=applySnapshot;
+applySnapshot=function(s){
+  _applySnapshotF(s);
+  if(!s||typeof s!=='object'||!('foyer' in s)) return;
+  if(s.foyer&&s.foyer.id&&(!foyer||foyer.id!==s.foyer.id)){ setFoyer({id:s.foyer.id,code:s.foyer.code}); foyerBase={}; save(FOYER_BASE,foyerBase); foyerSync(); }
+  else if(!s.foyer&&foyer) setFoyer(null);
+};
 
 foyerStartPoll(); if(foyer) foyerSync();
