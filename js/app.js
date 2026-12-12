@@ -681,8 +681,8 @@ function clearFilter(kind){
   else if(kind==='qf')quickFilter=null; else if(kind==='tag')activeTag=null;
   else if(kind==='tri')sortMode='default';
 }
-const QUICK=[['all','Tout'],['vege','Végé'],['rapide','Rapide'],['poulet','Poulet'],['poisson','Poisson'],['viande','Viande'],['soupe','Soupes'],['asiatique','Asiatique'],['mexicain','Mexicain'],['méditerranéen','Méditerranéen'],['dessert','Dessert'],['leger','Léger'],['fav','Favoris']];
-const QUICK_TAGS=new Set(['soupe','asiatique','mexicain','méditerranéen']);
+const QUICK=[['all','Tout'],['vege','Végé'],['rapide','Rapide'],['flemme','Flemme'],['poulet','Poulet'],['poisson','Poisson'],['viande','Viande'],['soupe','Soupes'],['asiatique','Asiatique'],['mexicain','Mexicain'],['méditerranéen','Méditerranéen'],['dessert','Dessert'],['leger','Léger'],['fav','Favoris']];
+const QUICK_TAGS=new Set(['flemme','soupe','asiatique','mexicain','méditerranéen']);
 function quickIsOn(k){
   if(k==='all') return courseFilter==='all'&&!dietFilter&&!quickFilter&&!showFavOnly&&!activeTag;
   if(k==='dessert') return courseFilter==='dessert';

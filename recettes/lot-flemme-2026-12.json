@@ -1,0 +1,919 @@
+[
+ {
+  "id": "nuggets-potatoes-four",
+  "title": "Nuggets et potatoes au four, crudités",
+  "portions": 2,
+  "time": 25,
+  "prep": 3,
+  "cook": 22,
+  "rest": 0,
+  "difficulty": "Facile",
+  "cost": "Bon marché",
+  "tools": [
+   "Plaque de four",
+   "Papier cuisson"
+  ],
+  "tags": [
+   "poulet",
+   "four",
+   "flemme"
+  ],
+  "ingredients": [
+   [
+    300,
+    "g",
+    "nuggets de poulet surgelés",
+    "Conserves & épicerie"
+   ],
+   [
+    400,
+    "g",
+    "potatoes surgelées",
+    "Conserves & épicerie"
+   ],
+   [
+    0.5,
+    "",
+    "concombre",
+    "Légumes & fruits"
+   ],
+   [
+    2,
+    "",
+    "carottes",
+    "Légumes & fruits"
+   ],
+   [
+    2,
+    "c. à soupe",
+    "ketchup",
+    "Conserves & épicerie"
+   ],
+   [
+    2,
+    "c. à soupe",
+    "mayonnaise",
+    "Conserves & épicerie"
+   ]
+  ],
+  "steps": [
+   "Préchauffer le four à 220 °C. Étaler les potatoes sur la plaque couverte de papier cuisson, sans les superposer, et enfourner.",
+   "Retourner les potatoes, ajouter les nuggets sur la même plaque et poursuivre la cuisson.",
+   "Pendant ce temps, couper le concombre et les carottes en bâtonnets.",
+   "Servir avec le ketchup et la mayonnaise, les bâtonnets à côté."
+  ],
+  "stepMeta": [
+   {
+    "timer": 600,
+    "why": "Les potatoes demandent plus de temps que les nuggets : elles partent en premier.",
+    "ing": [
+     1
+    ]
+   },
+   {
+    "timer": 720,
+    "mark": "Nuggets dorés, potatoes croustillantes sur les bords.",
+    "ing": [
+     0,
+     1
+    ]
+   },
+   {
+    "ing": [
+     2,
+     3
+    ]
+   },
+   {
+    "ing": [
+     4,
+     5
+    ]
+   }
+  ],
+  "tip": "Les temps varient selon les marques : le paquet a le dernier mot. Une seule couche sur la plaque, sinon tout ramollit.",
+  "light": "Remplacer la mayonnaise par du yaourt grec au citron, et doubler les crudités.",
+  "added": "2026-12-13"
+ },
+ {
+  "id": "poisson-pane-riz-petits-pois",
+  "title": "Poisson pané, riz et petits pois",
+  "portions": 2,
+  "time": 14,
+  "prep": 2,
+  "cook": 12,
+  "rest": 0,
+  "difficulty": "Facile",
+  "cost": "Bon marché",
+  "tools": [
+   "Poêle",
+   "Micro-ondes",
+   "Bol"
+  ],
+  "tags": [
+   "poisson",
+   "rapide",
+   "une poêle",
+   "sans four",
+   "flemme"
+  ],
+  "ingredients": [
+   [
+    6,
+    "",
+    "bâtonnets de poisson pané surgelés",
+    "Conserves & épicerie"
+   ],
+   [
+    1,
+    "sachet",
+    "riz précuit pour micro-ondes (250 g)",
+    "Pâtes, riz & féculents"
+   ],
+   [
+    150,
+    "g",
+    "petits pois surgelés",
+    "Légumes & fruits"
+   ],
+   [
+    1,
+    "c. à soupe",
+    "huile neutre",
+    "Conserves & épicerie"
+   ],
+   [
+    10,
+    "g",
+    "beurre",
+    "Frais & crémerie"
+   ],
+   [
+    0.5,
+    "",
+    "citron",
+    "Légumes & fruits"
+   ],
+   [
+    null,
+    "",
+    "sel, poivre",
+    "Autres"
+   ]
+  ],
+  "steps": [
+   "Dorer les bâtonnets de poisson encore surgelés dans l'huile, à feu moyen, en les retournant à mi-cuisson.",
+   "Mettre les petits pois dans un bol avec deux cuillerées d'eau, couvrir et chauffer 3 min au micro-ondes. Égoutter, ajouter le beurre, saler et poivrer.",
+   "Chauffer le riz au micro-ondes selon le sachet.",
+   "Servir le poisson avec le riz, les petits pois et un quartier de citron."
+  ],
+  "stepMeta": [
+   {
+    "timer": 480,
+    "mark": "Dorés des deux côtés et chauds à cœur.",
+    "ing": [
+     0,
+     3
+    ]
+   },
+   {
+    "timer": 180,
+    "ing": [
+     2,
+     4,
+     6
+    ]
+   },
+   {
+    "timer": 120,
+    "ing": [
+     1
+    ]
+   },
+   {
+    "ing": [
+     5
+    ]
+   }
+  ],
+  "tip": "Les bâtonnets cuisent aussi au four ou à l'air fryer, sans huile : compter 12 à 15 min à 200 °C.",
+  "light": "Au four plutôt qu'à la poêle, et sans beurre sur les petits pois.",
+  "added": "2026-12-13"
+ },
+ {
+  "id": "pizza-surgelee-roquette-jambon",
+  "title": "Pizza du congélateur, roquette et jambon cru",
+  "portions": 2,
+  "time": 15,
+  "prep": 2,
+  "cook": 13,
+  "rest": 0,
+  "difficulty": "Facile",
+  "cost": "Moyen",
+  "tools": [
+   "Four",
+   "Grille du four"
+  ],
+  "tags": [
+   "porc",
+   "rapide",
+   "four",
+   "flemme"
+  ],
+  "ingredients": [
+   [
+    2,
+    "",
+    "pizzas margherita surgelées",
+    "Conserves & épicerie"
+   ],
+   [
+    60,
+    "g",
+    "roquette",
+    "Légumes & fruits"
+   ],
+   [
+    4,
+    "tranches",
+    "jambon cru",
+    "Viandes & poissons"
+   ],
+   [
+    20,
+    "g",
+    "parmesan",
+    "Frais & crémerie"
+   ],
+   [
+    1,
+    "c. à soupe",
+    "huile d'olive",
+    "Conserves & épicerie"
+   ]
+  ],
+  "steps": [
+   "Préchauffer le four à 220 °C. Enfourner les pizzas encore surgelées, directement sur la grille.",
+   "À la sortie du four, répartir la roquette et le jambon cru déchiré. Ajouter des copeaux de parmesan et un filet d'huile d'olive."
+  ],
+  "stepMeta": [
+   {
+    "timer": 720,
+    "mark": "Fromage qui bouillonne, bord doré.",
+    "why": "Sur la grille, le dessous sèche et croustille au lieu de ramollir.",
+    "ing": [
+     0
+    ]
+   },
+   {
+    "why": "Ajoutés après cuisson, ils restent frais : c'est ce qui change la pizza surgelée.",
+    "ing": [
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  ],
+  "tip": "Même principe avec ce qui traîne : tomates cerises, mozzarella, pesto, un œuf cassé au centre 5 min avant la fin.",
+  "light": "Une pizza pour deux et une grande salade à côté.",
+  "added": "2026-12-13"
+ },
+ {
+  "id": "nouilles-instantanees-oeuf-petits-pois",
+  "title": "Nouilles instantanées, œuf et petits pois",
+  "portions": 2,
+  "time": 8,
+  "prep": 2,
+  "cook": 6,
+  "rest": 0,
+  "difficulty": "Facile",
+  "cost": "Bon marché",
+  "tools": [
+   "Casserole",
+   "Bol"
+  ],
+  "tags": [
+   "œufs",
+   "asiatique",
+   "rapide",
+   "sans four",
+   "flemme"
+  ],
+  "ingredients": [
+   [
+    2,
+    "sachets",
+    "nouilles instantanées",
+    "Pâtes, riz & féculents"
+   ],
+   [
+    2,
+    "",
+    "œufs",
+    "Frais & crémerie"
+   ],
+   [
+    100,
+    "g",
+    "petits pois surgelés",
+    "Légumes & fruits"
+   ],
+   [
+    1,
+    "c. à café",
+    "sauce soja",
+    "Conserves & épicerie"
+   ],
+   [
+    1,
+    "c. à café",
+    "huile de sésame",
+    "Conserves & épicerie"
+   ]
+  ],
+  "steps": [
+   "Porter {=700 ml} d'eau à ébullition. Ajouter les nouilles et les petits pois.",
+   "Casser les œufs dans le bouillon frémissant, sans remuer, et couvrir.",
+   "Hors du feu, ajouter les sachets d'assaisonnement, la sauce soja et l'huile de sésame. Servir dans des bols."
+  ],
+  "stepMeta": [
+   {
+    "timer": 120,
+    "ing": [
+     0,
+     2
+    ]
+   },
+   {
+    "timer": 120,
+    "mark": "Blanc pris, jaune encore coulant.",
+    "why": "Sans remuer, l'œuf se poche entier au lieu de se défaire en filaments.",
+    "ing": [
+     1
+    ]
+   },
+   {
+    "ing": [
+     3,
+     4
+    ]
+   }
+  ],
+  "tip": "Une poignée d'épinards, un reste de poulet ou du maïs en boîte passent très bien dans la casserole.",
+  "light": "Ne mettre que la moitié du sachet d'assaisonnement : c'est lui qui apporte le sel.",
+  "added": "2026-12-13"
+ },
+ {
+  "id": "gnocchis-poeles-pesto-tomates-cerises",
+  "title": "Gnocchis poêlés au pesto et tomates cerises",
+  "portions": 2,
+  "time": 12,
+  "prep": 3,
+  "cook": 9,
+  "rest": 0,
+  "difficulty": "Facile",
+  "cost": "Bon marché",
+  "tools": [
+   "Grande poêle"
+  ],
+  "tags": [
+   "végé",
+   "rapide",
+   "une poêle",
+   "sans four",
+   "flemme"
+  ],
+  "ingredients": [
+   [
+    500,
+    "g",
+    "gnocchis",
+    "Pâtes, riz & féculents"
+   ],
+   [
+    1,
+    "c. à soupe",
+    "huile d'olive",
+    "Conserves & épicerie"
+   ],
+   [
+    200,
+    "g",
+    "tomates cerises",
+    "Légumes & fruits"
+   ],
+   [
+    3,
+    "c. à soupe",
+    "pesto",
+    "Conserves & épicerie"
+   ],
+   [
+    20,
+    "g",
+    "parmesan râpé",
+    "Frais & crémerie"
+   ]
+  ],
+  "steps": [
+   "Dorer les gnocchis dans l'huile, à feu moyen-vif, sans les faire bouillir avant.",
+   "Ajouter les tomates cerises coupées en deux et laisser cuire jusqu'à ce qu'elles commencent à s'affaisser.",
+   "Hors du feu, mélanger avec le pesto. Servir avec le parmesan."
+  ],
+  "stepMeta": [
+   {
+    "timer": 360,
+    "mark": "Dorés et croustillants dehors, moelleux dedans.",
+    "why": "Poêlés directement, ils croustillent et il n'y a pas de casserole à laver.",
+    "ing": [
+     0,
+     1
+    ]
+   },
+   {
+    "timer": 180,
+    "ing": [
+     2
+    ]
+   },
+   {
+    "why": "Le pesto ne se cuit pas : la chaleur de la poêle suffit.",
+    "ing": [
+     3,
+     4
+    ]
+   }
+  ],
+  "tip": "Cette cuisson directe marche avec les gnocchis du rayon frais ou sous vide. Les gnocchis surgelés demandent 2 à 3 min de plus.",
+  "light": "2 c. à soupe de pesto détendues avec une cuillerée d'eau, et une poignée de roquette en plus.",
+  "added": "2026-12-13"
+ },
+ {
+  "id": "bol-riz-thon-avocat",
+  "title": "Bol de riz, thon et avocat",
+  "portions": 2,
+  "time": 8,
+  "prep": 6,
+  "cook": 2,
+  "rest": 0,
+  "difficulty": "Facile",
+  "cost": "Bon marché",
+  "tools": [
+   "Micro-ondes",
+   "Bol"
+  ],
+  "tags": [
+   "poisson",
+   "rapide",
+   "sans four",
+   "flemme"
+  ],
+  "ingredients": [
+   [
+    1,
+    "sachet",
+    "riz précuit pour micro-ondes (250 g)",
+    "Pâtes, riz & féculents"
+   ],
+   [
+    1,
+    "boîte",
+    "thon au naturel",
+    "Conserves & épicerie"
+   ],
+   [
+    1,
+    "",
+    "avocat",
+    "Légumes & fruits"
+   ],
+   [
+    0.5,
+    "",
+    "concombre",
+    "Légumes & fruits"
+   ],
+   [
+    1,
+    "c. à soupe",
+    "mayonnaise",
+    "Conserves & épicerie"
+   ],
+   [
+    1,
+    "c. à soupe",
+    "sauce soja",
+    "Conserves & épicerie"
+   ],
+   [
+    1,
+    "c. à café",
+    "graines de sésame",
+    "Conserves & épicerie"
+   ]
+  ],
+  "steps": [
+   "Chauffer le riz au micro-ondes selon le sachet et le répartir dans deux bols.",
+   "Égoutter le thon et le mélanger avec la mayonnaise. Couper l'avocat en tranches et le concombre en dés.",
+   "Poser le thon, l'avocat et le concombre sur le riz. Arroser de sauce soja et parsemer de sésame."
+  ],
+  "stepMeta": [
+   {
+    "timer": 120,
+    "ing": [
+     0
+    ]
+   },
+   {
+    "ing": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "ing": [
+     5,
+     6
+    ]
+   }
+  ],
+  "tip": "Avec un reste de riz froid, c'est encore plus vite fait. Une feuille d'algue nori émiettée ou un peu de sriracha relèvent le bol.",
+  "light": "Yaourt nature à la place de la mayonnaise.",
+  "added": "2026-12-13"
+ },
+ {
+  "id": "oeufs-plat-haricots-tomate-toasts",
+  "title": "Œufs au plat, haricots à la tomate et toasts",
+  "portions": 2,
+  "time": 9,
+  "prep": 2,
+  "cook": 7,
+  "rest": 0,
+  "difficulty": "Facile",
+  "cost": "Bon marché",
+  "tools": [
+   "Poêle",
+   "Petite casserole",
+   "Grille-pain"
+  ],
+  "tags": [
+   "végé",
+   "œufs",
+   "rapide",
+   "sans four",
+   "flemme"
+  ],
+  "ingredients": [
+   [
+    4,
+    "",
+    "œufs",
+    "Frais & crémerie"
+   ],
+   [
+    1,
+    "boîte",
+    "haricots blancs à la tomate (420 g)",
+    "Conserves & épicerie"
+   ],
+   [
+    4,
+    "",
+    "tranches de pain",
+    "Pâtes, riz & féculents"
+   ],
+   [
+    15,
+    "g",
+    "beurre",
+    "Frais & crémerie"
+   ],
+   [
+    null,
+    "",
+    "sel, poivre",
+    "Autres"
+   ]
+  ],
+  "steps": [
+   "Réchauffer les haricots à feu doux dans la casserole.",
+   "Cuire les œufs au plat dans la moitié du beurre, à feu moyen. Saler et poivrer.",
+   "Griller le pain, le beurrer, et servir avec les haricots et les œufs."
+  ],
+  "stepMeta": [
+   {
+    "timer": 240,
+    "ing": [
+     1
+    ]
+   },
+   {
+    "timer": 180,
+    "mark": "Blanc pris, jaune encore brillant.",
+    "ing": [
+     0,
+     3,
+     4
+    ]
+   },
+   {
+    "ing": [
+     2,
+     3
+    ]
+   }
+  ],
+  "tip": "Un peu de fromage râpé sur les haricots chauds, ou quelques gouttes de sauce Worcestershire, et c'est un autre plat.",
+  "light": "Pain complet, sans beurre sur les toasts.",
+  "added": "2026-12-13"
+ },
+ {
+  "id": "pates-sauce-tomate-mozzarella",
+  "title": "Pâtes à la sauce tomate du placard et mozzarella",
+  "portions": 2,
+  "time": 14,
+  "prep": 2,
+  "cook": 12,
+  "rest": 0,
+  "difficulty": "Facile",
+  "cost": "Bon marché",
+  "tools": [
+   "Casserole",
+   "Passoire"
+  ],
+  "tags": [
+   "végé",
+   "rapide",
+   "sans four",
+   "flemme"
+  ],
+  "ingredients": [
+   [
+    200,
+    "g",
+    "pâtes courtes",
+    "Pâtes, riz & féculents"
+   ],
+   [
+    300,
+    "g",
+    "sauce tomate en bocal",
+    "Conserves & épicerie"
+   ],
+   [
+    125,
+    "g",
+    "mozzarella",
+    "Frais & crémerie"
+   ],
+   [
+    20,
+    "g",
+    "parmesan râpé",
+    "Frais & crémerie"
+   ],
+   [
+    null,
+    "",
+    "sel, poivre",
+    "Autres"
+   ]
+  ],
+  "steps": [
+   "Cuire les pâtes dans une grande casserole d'eau bouillante salée, le temps indiqué sur le paquet.",
+   "Égoutter en gardant une demi-tasse d'eau de cuisson. Remettre les pâtes dans la casserole avec la sauce tomate et un peu de cette eau, et chauffer une minute en remuant.",
+   "Hors du feu, ajouter la mozzarella déchirée en morceaux. Servir avec le parmesan et du poivre."
+  ],
+  "stepMeta": [
+   {
+    "timer": 600,
+    "mark": "Encore un peu fermes sous la dent.",
+    "ing": [
+     0,
+     4
+    ]
+   },
+   {
+    "timer": 60,
+    "why": "L'eau de cuisson, chargée d'amidon, fait accrocher la sauce aux pâtes.",
+    "ing": [
+     1
+    ]
+   },
+   {
+    "mark": "La mozzarella commence juste à filer.",
+    "ing": [
+     2,
+     3,
+     4
+    ]
+   }
+  ],
+  "tip": "Une boîte de thon, des olives ou une poignée d'épinards ajoutés avec la sauce changent le plat sans effort.",
+  "light": "160 g de pâtes pour deux et la moitié de la mozzarella.",
+  "added": "2026-12-13"
+ },
+ {
+  "id": "hot-dogs-express",
+  "title": "Hot-dogs express",
+  "portions": 2,
+  "time": 9,
+  "prep": 3,
+  "cook": 6,
+  "rest": 0,
+  "difficulty": "Facile",
+  "cost": "Bon marché",
+  "tools": [
+   "Casserole",
+   "Grille-pain ou four"
+  ],
+  "tags": [
+   "porc",
+   "viande",
+   "rapide",
+   "sans four",
+   "flemme"
+  ],
+  "ingredients": [
+   [
+    4,
+    "",
+    "saucisses de Francfort",
+    "Viandes & poissons"
+   ],
+   [
+    4,
+    "",
+    "pains à hot-dog",
+    "Pâtes, riz & féculents"
+   ],
+   [
+    2,
+    "c. à soupe",
+    "moutarde",
+    "Conserves & épicerie"
+   ],
+   [
+    2,
+    "c. à soupe",
+    "ketchup",
+    "Conserves & épicerie"
+   ],
+   [
+    4,
+    "",
+    "cornichons",
+    "Conserves & épicerie"
+   ],
+   [
+    2,
+    "c. à soupe",
+    "oignons frits",
+    "Conserves & épicerie"
+   ]
+  ],
+  "steps": [
+   "Chauffer les saucisses dans une casserole d'eau frémissante, sans faire bouillir.",
+   "Tiédir les pains au grille-pain ou quelques minutes au four.",
+   "Glisser une saucisse dans chaque pain. Ajouter moutarde, ketchup, cornichons en rondelles et oignons frits."
+  ],
+  "stepMeta": [
+   {
+    "timer": 300,
+    "why": "À gros bouillons, la peau des saucisses éclate.",
+    "ing": [
+     0
+    ]
+   },
+   {
+    "ing": [
+     1
+    ]
+   },
+   {
+    "ing": [
+     2,
+     3,
+     4,
+     5
+    ]
+   }
+  ],
+  "tip": "Avec des carottes râpées ou une salade de chou toute prête à côté, le repas est complet.",
+  "light": "Un hot-dog chacun et une grande salade.",
+  "added": "2026-12-13"
+ },
+ {
+  "id": "gyozas-poeles-concombre-soja",
+  "title": "Gyozas poêlés, riz et concombre au soja",
+  "portions": 2,
+  "time": 13,
+  "prep": 3,
+  "cook": 10,
+  "rest": 0,
+  "difficulty": "Facile",
+  "cost": "Moyen",
+  "tools": [
+   "Poêle avec couvercle",
+   "Micro-ondes",
+   "Bol"
+  ],
+  "tags": [
+   "asiatique",
+   "porc",
+   "rapide",
+   "une poêle",
+   "sans four",
+   "flemme"
+  ],
+  "ingredients": [
+   [
+    12,
+    "",
+    "gyozas surgelés",
+    "Conserves & épicerie"
+   ],
+   [
+    1,
+    "c. à soupe",
+    "huile neutre",
+    "Conserves & épicerie"
+   ],
+   [
+    1,
+    "sachet",
+    "riz précuit pour micro-ondes (250 g)",
+    "Pâtes, riz & féculents"
+   ],
+   [
+    1,
+    "",
+    "concombre",
+    "Légumes & fruits"
+   ],
+   [
+    2,
+    "c. à soupe",
+    "sauce soja",
+    "Conserves & épicerie"
+   ],
+   [
+    1,
+    "c. à soupe",
+    "vinaigre de riz",
+    "Conserves & épicerie"
+   ],
+   [
+    1,
+    "c. à café",
+    "huile de sésame",
+    "Conserves & épicerie"
+   ]
+  ],
+  "steps": [
+   "Poser les gyozas encore surgelés dans la poêle huilée, côté plat dessous, et dorer à feu moyen.",
+   "Verser {=80 ml} d'eau, couvrir aussitôt et laisser cuire à la vapeur. Retirer le couvercle une minute à la fin.",
+   "Couper le concombre en rondelles et l'assaisonner avec la moitié de la sauce soja, le vinaigre de riz et l'huile de sésame.",
+   "Chauffer le riz au micro-ondes selon le sachet. Servir avec les gyozas, le concombre et le reste de sauce soja pour tremper."
+  ],
+  "stepMeta": [
+   {
+    "timer": 180,
+    "mark": "Dessous bien doré.",
+    "ing": [
+     0,
+     1
+    ]
+   },
+   {
+    "timer": 360,
+    "mark": "Plus d'eau dans la poêle, pâte translucide.",
+    "why": "Dorés puis cuits à la vapeur : croustillants dessous, moelleux dessus.",
+    "ing": [
+     0
+    ]
+   },
+   {
+    "ing": [
+     3,
+     4,
+     5,
+     6
+    ]
+   },
+   {
+    "timer": 120,
+    "ing": [
+     2,
+     4
+    ]
+   }
+  ],
+  "tip": "Aux légumes, au poulet ou au porc : tous les gyozas surgelés se cuisent de la même façon.",
+  "light": "Sans riz, avec le concombre entier et une poignée d'edamame.",
+  "added": "2026-12-13"
+ }
+]

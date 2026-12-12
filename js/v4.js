@@ -113,6 +113,8 @@ function railsData(){
   if(old.length>=3) rails.push(['old','À refaire, pas faites depuis longtemps',old.slice(0,12)]);
   const sea=mains.filter(r=>typeof isSeasonal==='function'&&isSeasonal(r));
   if(sea.length>=3) rails.push(['sea','De saison en ce moment',dayShuffle(sea,'s').slice(0,12)]);
+  const lazy=mains.filter(r=>(r.tags||[]).includes('flemme'));
+  if(lazy.length>=3) rails.push(['flemme','Soirs de flemme',dayShuffle(lazy,'f').slice(0,12)]);
   rails.push(['quick','Prêt en 25 minutes',dayShuffle(mains.filter(r=>r.time<=25),'q').slice(0,12)]);
   return rails;
 }
