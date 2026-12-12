@@ -10,6 +10,11 @@ const FOYER_KEY='cd_foyer';            // {id, code}
 const FOYER_BASE='cd_foyer_base';      // dernier état commun connu
 let foyer=load(FOYER_KEY,null);
 let foyerBase=load(FOYER_BASE,null);
+/* ce que le foyer partage en plus (5.7) : prénoms, qui a coché quoi, qui cuisine, cuisine à deux.
+   Cinq dictionnaires à plat, fusionnés clé par clé ; duo.js les lit et les écrit. */
+const FOYER_X='cd_foyerX', FOYER_XK=['members','by','cooks','duo','roles'];
+let foyerX=Object.assign({members:{},by:{},cooks:{},duo:{},roles:{}},load(FOYER_X,{}));
+function saveFoyerX(){ save(FOYER_X,foyerX); }
 let foyerRev=null;                     // dernière version lue en ligne (updated_at)
 let foyerBusy=false, foyerAgain=false, foyerTimer=null, foyerPoll=null, foyerErr='';
 
@@ -19,7 +24,9 @@ function foyerLocal(){
      les deux téléphones n'achètent pas les mêmes quantités, ni les mêmes ingrédients */
   const servings={}; selection.forEach(id=>{ const cs=cookState[id]; if(cs&&cs.servings!=null) servings[id]=cs.servings; });
   const custom=customRecipes.filter(r=>selection.has(r.id));
-  return JSON.parse(JSON.stringify({selection:[...selection], shopChecked:[...shopChecked], removedShop:[...removedShopItems], freeShop:freeItems, pantry, plan, acquired:acquiredItems, history, removedFrom, acquiredFrom, servings, custom}));
+  if(typeof foyerXPrep==='function') foyerXPrep();
+  const {members,by,cooks,duo,roles}=foyerX;
+  return JSON.parse(JSON.stringify({members,by,cooks,duo,roles,selection:[...selection], shopChecked:[...shopChecked], removedShop:[...removedShopItems], freeShop:freeItems, pantry, plan, acquired:acquiredItems, history, removedFrom, acquiredFrom, servings, custom}));
 }
 function foyerApplyLocal(d){
   d=JSON.parse(JSON.stringify(d)); // jamais le même objet que la base commune
@@ -33,6 +40,7 @@ function foyerApplyLocal(d){
   if(Array.isArray(d.history)) history=d.history;
   if(d.removedFrom&&typeof d.removedFrom==='object') removedFrom=d.removedFrom;
   if(d.acquiredFrom&&typeof d.acquiredFrom==='object') acquiredFrom=d.acquiredFrom;
+  FOYER_XK.forEach(k=>{ if(d[k]&&typeof d[k]==='object') foyerX[k]=d[k]; }); saveFoyerX();
   if(d.servings&&typeof d.servings==='object'){ let ch=false;
     Object.keys(d.servings).forEach(id=>{ const n=+d.servings[id]; if(!(n>0)) return; const cs=cookState[id]||(cookState[id]={steps:{}}); if(cs.servings!==n){ cs.servings=n; ch=true; } });
     if(ch) save(LS.cookState,cookState); }
@@ -60,6 +68,8 @@ function foyerMerge(base,loc,rem){
     removedFrom:mergeObj(base.removedFrom,loc.removedFrom,rem.removedFrom),
     acquiredFrom:mergeObj(base.acquiredFrom,loc.acquiredFrom,rem.acquiredFrom),
     servings:mergeObj(base.servings,loc.servings,rem.servings),
+    members:mergeObj(base.members,loc.members,rem.members), by:mergeObj(base.by,loc.by,rem.by), cooks:mergeObj(base.cooks,loc.cooks,rem.cooks),
+    duo:mergeObj(base.duo,loc.duo,rem.duo), roles:mergeObj(base.roles,loc.roles,rem.roles),
     custom:mergeList(base.custom,loc.custom,rem.custom,keyOf.custom)
   };
 }
@@ -88,7 +98,7 @@ async function foyerApi(path,opts={}){
   return j;
 }
 function newCode(){ const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let s=''; for(let i=0;i<6;i++) s+=A[Math.floor(Math.random()*A.length)]; return s; }
-function setFoyer(f){ foyer=f; foyerRev=null; if(f) save(FOYER_KEY,f); else { try{localStorage.removeItem(FOYER_KEY);localStorage.removeItem(FOYER_BASE);}catch(e){} foyerBase=null; } foyerStartPoll(); }
+function setFoyer(f){ foyer=f; foyerRev=null; if(!f){ foyerX={members:{},by:{},cooks:{},duo:{},roles:{}}; try{localStorage.removeItem(FOYER_X);}catch(e){} } if(f) save(FOYER_KEY,f); else { try{localStorage.removeItem(FOYER_KEY);localStorage.removeItem(FOYER_BASE);}catch(e){} foyerBase=null; } foyerStartPoll(); }
 async function foyerCreate(){
   const data=foyerLocal(); let row=null;
   for(let i=0;i<4&&!row;i++){
@@ -158,7 +168,7 @@ function foyerTell(gone,come,before){
     toast((one?'« '+one+' » ajoutée':come.length+' recettes ajoutées')+' au menu par le foyer');
   }
 }
-function foyerRerender(){ refreshSelUI(); renderRecipes(); renderShop(); renderWeek(); renderFridge(); }
+function foyerRerender(){ refreshSelUI(); renderRecipes(); renderShop(); renderWeek(); renderFridge(); if(typeof duoRerender==='function') duoRerender(); }
 function foyerSchedule(){ if(!foyer) return; clearTimeout(foyerTimer); foyerTimer=setTimeout(foyerSync,900); }
 function foyerStartPoll(){ clearInterval(foyerPoll); if(!foyer) return;
   foyerPoll=setInterval(()=>{ if(document.visibilityState==='visible') foyerSync(); }, currentView==='shop'?4000:10000); }

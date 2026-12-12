@@ -654,3 +654,33 @@ body.scrolled .view.active .hdr .top{box-shadow:0 1px 0 var(--ln)}
 .sheet{overflow-x:hidden}
 .btns:has(#rdMine){flex-wrap:wrap}
 #rdMine{flex:1 1 100%;order:3}
+
+/* ---- 5.7 : le foyer a des prénoms ---- */
+.av{width:24px;height:24px;border-radius:50%;flex:none;display:inline-flex;align-items:center;justify-content:center;font-size:0.6875rem;font-weight:700;letter-spacing:0;text-transform:none;text-decoration:none;--c:var(--accT);background:color-mix(in srgb,var(--c) 16%,var(--sur));color:var(--c)}
+.av.c1{--c:var(--warn)} .av.c2{--c:var(--ok)} .av.c3{--c:#7A4FB5}
+html[data-theme="dark"] .av.c3{--c:#B79AE6}
+@media (prefers-color-scheme:dark){ html[data-theme="system"] .av.c3{--c:#B79AE6} }
+.av.lg{width:32px;height:32px;font-size:0.8125rem}
+.av.none{background:none;border:1.5px dashed var(--ln);color:var(--mut);font-weight:500}
+.avs{display:inline-flex}.avs .av+.av{margin-left:-4px;box-shadow:0 0 0 2px var(--sur)}
+#shopList .rw.d .av{margin-left:2px}
+.who{position:relative;flex:none;min-width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;background:none;padding:0}
+.who::after{content:"";position:absolute;inset:-6px}
+.who.tn{float:right;margin:-6px 0 0 8px}
+button.rw{width:100%;text-align:left;font:inherit;color:inherit;border:0;cursor:pointer}
+button.rw+button.rw,.duo-split .rw+.rw,.duo-others .rw+.rw{border-top:1px solid var(--ln)}
+button.rw .b{flex:1;min-width:0;display:flex;flex-direction:column}
+button.rw .m{font-size:0.8125rem;color:var(--mut)}
+.who-opt>svg{width:18px;height:18px;color:var(--accT);stroke-width:2.4;flex:none}
+#weekRoles{margin:14px 16px 0}#weekRoles .grp{margin:0}
+.wr-sum{font-size:0.8125rem;color:var(--mut);padding:8px 4px 0}
+.fy-inv{align-items:center;gap:14px}
+#fyQr{flex:none;width:104px;background:#fff;padding:6px;border-radius:8px}#fyQr svg{display:block;width:100%!important;height:auto!important;padding:0!important;border:0!important;border-radius:0!important;box-sizing:border-box!important}
+.duo-split{margin:0}
+.duo-split .num{flex:none;width:24px;height:24px;border-radius:50%;background:var(--sur3);font-size:0.75rem;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.duo-t{flex:1;min-width:0;font-size:0.875rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.duo-chip{flex:none;min-height:32px;padding:0 12px;border-radius:999px;font-size:0.8125rem;font-weight:600;position:relative;--c:var(--accT);background:color-mix(in srgb,var(--c) 16%,var(--sur));color:var(--c)}
+.duo-chip::after{content:"";position:absolute;inset:-6px 0}
+.duo-chip.c1{--c:var(--warn)} .duo-chip.c2{--c:var(--ok)} .duo-chip.c3{--c:#7A4FB5}
+.duo-tot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;font-size:0.8125rem;color:var(--mut);padding:10px 4px 90px}
+.duo-others{margin:0}.duo-others .t{font-weight:600;font-size:0.875rem}.duo-others .m{font-size:0.8125rem;color:var(--mut);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}

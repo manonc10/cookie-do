@@ -139,7 +139,7 @@ const Sync = (()=> {
 
 
 /* ============ Cookie Do · app logic ============ */
-const APP_VERSION='5.6';
+const APP_VERSION='5.7';
 const LS = {
   custom:'mm_custom', selection:'mm_selection', shopChecked:'mm_shopChecked',
   history:'mm_history', cookState:'mm_cookState', fridge:'mm_fridge', pantry:'mm_pantry',
@@ -1255,7 +1255,7 @@ function renderShop(){
       const nz=settings.nz?nzName(e.item):'';
       const stock=!settings.hidePantry&&inPantryByName(e.item);
       const wrap=document.createElement('div'); wrap.className='swrow';
-      const row=document.createElement('div'); row.className='rw'+(isDone?' d':'');
+      const row=document.createElement('div'); row.className='rw'+(isDone?' d':''); row.dataset.k=k;
       row.innerHTML=`<div class="chk">${checkSvg()}</div><span class="tile">${pantryEmo(e.item)}</span>`
         +`<div class="n">${e.item}<small>${nz?nz+' · ':''}${stock?'<span style="color:var(--ok)">en stock</span> · ':''}${fromArr.length>1?fromArr.length+' recettes':fromArr[0]}</small></div>`
         +`<span class="qty">${qtyStr}</span>`;
