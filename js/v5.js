@@ -8,6 +8,12 @@ if(!localStorage.getItem('cd_v5')){
   save(LS.cookState,cookState); localStorage.setItem('cd_v5','1');
 }
 
+/* 5.9 : sur 25 recettes, « Préchauffer le four » ne fait plus une étape à lui seul ; leur avancement en cours repart de zéro */
+if(!localStorage.getItem('cd_v59')){
+  ["frittata", "tarte-pommes", "tarte-citron", "tarte-legumes", "quiche-legumes", "orzo-legumes-rotis-feta", "falafels-four-pita", "croque-champignons", "flan-courgettes", "poulet-roti-paprika-pommes-de-terre", "croque-monsieur", "poisson-pane-frites-four", "hachis-kumara-boeuf", "cookies-avoine-banane", "crumble-pommes-poires", "gigantes-four", "spanakopita-express", "cuisses-poulet-piri-piri", "hauts-cuisse-miel-moutarde-four", "enchiladas-poulet", "travers-porc-laques", "creme-brulee", "legumes-rotis-four", "brocoli-roti-parmesan", "profiteroles"].forEach(id=>{ const cs=cookState[id]; if(cs){ cs.steps={}; delete cs.cur; } });
+  save(LS.cookState,cookState); localStorage.setItem('cd_v59','1');
+}
+
 const _renderCookList=renderCookBody;
 renderCookBody=function(){
   const r=byId(currentCook), cs=cookState[currentCook];

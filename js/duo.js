@@ -42,7 +42,7 @@ renderShop=function(){
    il revient, téléchargé seulement quand on en a besoin */
 let qrLoad=null;
 function needQR(){ if(typeof renderQR==='function') return Promise.resolve();
-  return qrLoad||(qrLoad=new Promise((ok,ko)=>{ const s=document.createElement('script'); s.src='js/vendor/qrcode.js?v=38'; s.onload=ok; s.onerror=()=>{ qrLoad=null; ko(); }; document.head.appendChild(s); })); }
+  return qrLoad||(qrLoad=new Promise((ok,ko)=>{ const s=document.createElement('script'); s.src='js/vendor/qrcode.js?v=39'; s.onload=ok; s.onerror=()=>{ qrLoad=null; ko(); }; document.head.appendChild(s); })); }
 const _openShareSheetDuo=openShareSheet;
 openShareSheet=async function(){ try{ await needQR(); }catch(e){} _openShareSheetDuo(); };
 
